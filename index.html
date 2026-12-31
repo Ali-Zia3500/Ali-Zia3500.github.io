@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ali Zia — AI Agents &amp; Automation Engineer</title>
-<meta name="description" content="Ali Zia builds AI agents and automations that run real business workflows: lead qualification, email triage with human approval, RAG, voice AI and n8n pipelines.">
-<meta property="og:title" content="Ali Zia — AI Agents &amp; Automation Engineer">
-<meta property="og:description" content="AI agents that run the workflow, not just the chat.">
+<title>Ali Zia — AI Engineer: ML, Deep Learning, GenAI, Agents &amp; Automation</title>
+<meta name="description" content="Ali Zia is an AI engineer across the full stack: machine learning, deep learning, generative AI, agentic AI and automation. Projects, a playable agent demo and experience.">
+<meta property="og:title" content="Ali Zia — AI Engineer from ML to Automation">
+<meta property="og:description" content="Machine learning, deep learning, GenAI, agentic AI and automation, with a playable agent demo.">
 <meta property="og:image" content="https://ali-zia3500.github.io/profile.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f7f6f2">
@@ -356,8 +356,8 @@
   .mv-subj{ font-weight:600; margin:2px 0 6px; }
   .mailview p{ color:var(--ink-2); }
   .cls{ display:flex; flex-wrap:wrap; gap:6px; }
-  .chip{ font-family:var(--mono); font-size:11.5px; border-radius:999px; padding:3px 10px; border:1px solid var(--line); color:var(--ink-2); background:var(--bg); }
-  .chip.imp{ border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft); }
+  .dchip{ font-family:var(--mono); font-size:11.5px; border-radius:999px; padding:3px 10px; border:1px solid var(--line); color:var(--ink-2); background:var(--bg); }
+  .dchip.imp{ border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft); }
   .draft{ border:1.5px dashed var(--line-2); border-radius:12px; padding:12px 15px 14px; }
   .draft-label{ font-family:var(--mono); font-size:11px; color:var(--ink-3); margin-bottom:6px; }
   .draft-text{ white-space:pre-wrap; font-size:14.5px; color:var(--ink); min-height:3em; }
@@ -416,6 +416,113 @@
     .anim .hero h1 em::after{ animation:none; transform:none; }
     .wire.drawing{ transition:none; } .btn svg{ transition:none; }
   }
+
+  /* ================= FULL STACK ================= */
+  [data-theme="dark"] [style*="--ct"]{ --ct:var(--cd)!important; }
+  .card[hidden]{ display:none!important; }
+  .rotator{ font-family:var(--mono); font-size:clamp(15px, 1.6vw, 18px); margin:-6px 0 22px; color:var(--ink-3); min-height:1.6em; }
+  .rot-w{ color:var(--ct, var(--accent-ink)); font-weight:500; transition:color .3s; }
+  .rot-caret{ display:inline-block; width:9px; height:1.05em; margin-left:3px; vertical-align:-3px; background:var(--accent); animation:blink 1s steps(1) infinite; }
+  .stack{ position:relative; background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:30px 30px 20px; overflow:hidden; isolation:isolate; }
+  .stack::before{ content:''; position:absolute; inset:-30%; z-index:-1; background:radial-gradient(40% 50% at 85% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), radial-gradient(35% 45% at 0% 100%, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%); transition:background .6s; }
+  .st-track{ position:relative; }
+  .st-line{ position:absolute; left:10%; right:10%; top:37px; height:3px; border-radius:3px; background:var(--line); }
+  .st-line i{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:3px; background:linear-gradient(90deg, #2563eb, #7c3aed, #db2777, #ff5a1f, #16a34a); background-size:calc(100vw) 100%; transition:width .7s cubic-bezier(.22,1,.36,1); }
+  .st-line b{ position:absolute; top:50%; left:0; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:var(--c); box-shadow:0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent); transition:left .7s cubic-bezier(.22,1,.36,1), background .4s; }
+  .st-tabs{ position:relative; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; }
+  .st-tab{ position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px; padding:6px 6px 14px; background:none; border:0; color:inherit; font:inherit; cursor:pointer; border-radius:16px; }
+  .st-ic{ width:62px; height:62px; border-radius:18px; display:grid; place-items:center; background:var(--card); border:2px solid var(--line); color:var(--ct); margin-bottom:8px; transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s, border-color .3s, box-shadow .3s, color .3s; }
+  .st-ic svg{ width:28px; height:28px; }
+  .st-tab:hover .st-ic{ transform:translateY(-3px); border-color:var(--c); }
+  .st-tab[aria-selected="true"] .st-ic{ background:var(--c); border-color:var(--c); color:#fff; transform:translateY(-3px) scale(1.06); box-shadow:0 10px 24px color-mix(in srgb, var(--c) 35%, transparent); }
+  .st-n{ font-family:var(--mono); font-size:11px; color:var(--ink-3); }
+  .st-name{ font-family:var(--display); font-weight:700; font-size:16.5px; letter-spacing:-.01em; line-height:1.15; }
+  .st-sub{ font-size:12.5px; color:var(--ink-3); }
+  .st-tab[aria-selected="true"] .st-name, .st-tab[aria-selected="true"] .st-short{ color:var(--ct); }
+  .st-short{ display:none; font-family:var(--display); font-weight:700; font-size:11.5px; }
+  .st-prog{ position:absolute; left:22%; right:22%; bottom:4px; height:3px; border-radius:3px; background:var(--line); overflow:hidden; opacity:0; }
+  .st-prog::after{ content:''; position:absolute; inset:0; background:var(--c); transform:scaleX(0); transform-origin:left; }
+  .st-tab[aria-selected="true"] .st-prog{ opacity:1; }
+  .touring .st-tab[aria-selected="true"] .st-prog::after{ animation:stProg 6s linear forwards; }
+  .stack.held .st-prog::after{ animation-play-state:paused!important; }
+  @keyframes stProg{ to{ transform:scaleX(1); } }
+  .st-panels{ margin-top:22px; border-top:1px solid var(--line); padding-top:26px; }
+  .st-panel{ display:grid; gap:28px; }
+  .st-panel[hidden]{ display:none; }
+  .st-panel:not([hidden]){ animation:panelIn .55s cubic-bezier(.22,1,.36,1); }
+  @keyframes panelIn{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+  @media (min-width:900px){ .st-panel{ grid-template-columns:1.05fr .95fr; gap:44px; } }
+  .st-big{ font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ct); margin-bottom:10px; }
+  .st-panel h3{ font-size:clamp(24px, 2.6vw, 32px); margin-bottom:12px; }
+  .st-panel p{ color:var(--ink-2); font-size:16.5px; margin-bottom:18px; }
+  .st-chips{ display:flex; flex-wrap:wrap; gap:7px; }
+  .st-chips span{ font-size:13px; padding:5px 11px; border-radius:999px; border:1px solid color-mix(in srgb, var(--c) 35%, var(--line)); background:color-mix(in srgb, var(--c) 8%, var(--card)); color:var(--ink); animation:chipIn .4s cubic-bezier(.22,1,.36,1) backwards; }
+  .st-chips span:nth-child(n){ animation-delay:calc(.03s * var(--k, 0)); }
+  @keyframes chipIn{ from{ opacity:0; transform:translateY(6px) scale(.96); } to{ opacity:1; transform:none; } }
+  .st-proof-k{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px; }
+  .st-right{ display:grid; gap:9px; align-content:start; }
+  .st-proof{ position:relative; display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:13px 16px; border-radius:14px; border:1px solid var(--line); background:var(--card); transition:border-color .2s, transform .2s, box-shadow .2s; }
+  .st-proof::before{ content:''; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:3px; background:var(--c); }
+  .st-proof b{ font-weight:600; font-size:15px; }
+  .st-proof span{ grid-column:1; font-size:13.5px; color:var(--ink-3); }
+  .st-proof i{ grid-row:1 / 3; grid-column:2; align-self:center; color:var(--ct); }
+  .st-proof i svg{ width:17px; height:17px; transition:transform .2s; }
+  .st-proof:hover{ border-color:var(--c); transform:translateX(3px); box-shadow:var(--shadow); }
+  .st-proof:hover i svg{ transform:translate(2px,-2px); }
+  .st-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:22px; color:var(--ink-3); font-size:12px; }
+  @media (max-width:760px){
+    .stack{ padding:20px 14px 16px; border-radius:22px; }
+    .st-tabs{ gap:2px; } .st-tab{ padding:0 0 12px; }
+    .st-ic{ width:46px; height:46px; border-radius:14px; } .st-ic svg{ width:22px; height:22px; }
+    .st-line{ top:29px; }
+    .st-sub, .st-n{ display:none; } .st-name{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } .st-short{ display:block; }
+  }
+
+  /* project cards: layer pills and accent */
+  .pills{ display:flex; flex-wrap:wrap; gap:5px; margin:-4px 0 10px; }
+  .stage-pill{ font-family:var(--mono); font-size:10.5px; letter-spacing:.03em; padding:2px 8px; border-radius:999px; color:var(--ct); background:color-mix(in srgb, var(--c) 10%, var(--card)); border:1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+  .card{ border-top:3px solid color-mix(in srgb, var(--c) 70%, transparent); }
+  .card .card-icon{ background:color-mix(in srgb, var(--c) 12%, var(--bg-alt)); }
+  .card::after{ background:radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 13%, transparent), transparent 65%)!important; }
+  .filter small{ font-family:var(--mono); font-size:11px; opacity:.65; margin-left:3px; }
+  .filter[style*="--c"]:not([aria-pressed="true"]):hover{ border-color:var(--c); }
+  .filter[style*="--c"][aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+  .more-wrap{ display:flex; justify-content:center; margin-top:30px; }
+  .more-wrap .btn[hidden]{ display:none; }
+
+  /* about */
+  .about{ display:grid; gap:40px; align-items:start; }
+  @media (min-width:960px){ .about{ grid-template-columns:1.1fr .9fr; gap:64px; } }
+  .about h2{ font-size:clamp(32px, 4.4vw, 52px); margin-bottom:20px; }
+  .about-lead{ font-size:17.5px; color:var(--ink-2); margin-bottom:14px; max-width:620px; }
+  .facts{ display:grid; gap:12px; }
+  @media (min-width:600px){ .facts{ grid-template-columns:1fr 1fr; } }
+  .fact{ position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 18px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+  .fact::before{ content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--c); }
+  .fact:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .fact-k{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ct); }
+  .fact b{ display:block; font-family:var(--display); font-size:19px; letter-spacing:-.01em; margin:6px 0 6px; line-height:1.2; }
+  .fact p{ font-size:14px; color:var(--ink-3); }
+
+  /* skills: layer-colored boxes and a tool marquee */
+  .skill-box{ border-top:3px solid var(--c); transition:transform .25s, box-shadow .25s; }
+  .skill-box:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .skill-box h3{ display:flex; align-items:center; gap:10px; }
+  .sk-ic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:color-mix(in srgb, var(--c) 14%, var(--card)); color:var(--ct); flex:none; }
+  .sk-ic svg{ width:19px; height:19px; }
+  .skill-box .chip{ transition:border-color .2s, color .2s; }
+  .skill-box .chip:hover{ border-color:var(--c); color:var(--ct); }
+  .marquee{ display:grid; gap:12px; padding:6px 0 4px; margin-bottom:4px; mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); overflow:hidden; }
+  .mq-row{ overflow:hidden; }
+  .mq-track{ display:flex; gap:12px; width:max-content; animation:mq 60s linear infinite; }
+  .mq-row.rev .mq-track{ animation-direction:reverse; animation-duration:70s; }
+  .mq-track span{ font-family:var(--display); font-weight:700; font-size:clamp(18px, 2vw, 24px); letter-spacing:-.01em; color:var(--ink-2); padding:10px 22px; border:1px solid var(--line); border-radius:999px; background:var(--card); white-space:nowrap; }
+  .mq-track span:nth-child(5n+1){ color:#2563eb; } .mq-track span:nth-child(5n+2){ color:#7c3aed; } .mq-track span:nth-child(5n+3){ color:#be185d; } .mq-track span:nth-child(5n+4){ color:#c2410c; } .mq-track span:nth-child(5n){ color:#15803d; }
+  [data-theme="dark"] .mq-track span:nth-child(5n+1){ color:#93c5fd; } [data-theme="dark"] .mq-track span:nth-child(5n+2){ color:#c4b5fd; } [data-theme="dark"] .mq-track span:nth-child(5n+3){ color:#f9a8d4; } [data-theme="dark"] .mq-track span:nth-child(5n+4){ color:#ff8a5c; } [data-theme="dark"] .mq-track span:nth-child(5n){ color:#4ade80; }
+  .marquee:hover .mq-track, .marquee.stopped .mq-track{ animation-play-state:paused; }
+  @keyframes mq{ to{ transform:translateX(-50%); } }
+  .mq-ctl{ display:flex; justify-content:flex-end; margin:4px 0 22px; }
+  @media (prefers-reduced-motion: reduce){ .mq-track{ animation-duration:120s; } .mq-row.rev .mq-track{ animation-duration:140s; } .rot-caret{ animation:none; } }
 </style>
 </head>
 <body>
@@ -425,10 +532,11 @@
   <div class="wrap nav-inner">
     <a href="#top" class="logo" aria-label="Ali Zia, home"><span class="logo-mark">AZ</span>Ali Zia</a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#work">Demo</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#credentials">Credentials</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -447,8 +555,10 @@
 <nav class="rail" id="rail" aria-label="Page progress">
   <div class="rail-fill" id="railFill"></div>
   <a href="#top"><i></i><span>trigger</span></a>
+  <a href="#stack"><i></i><span>stack</span></a>
   <a href="#work"><i></i><span>case_study</span></a>
   <a href="#projects"><i></i><span>projects</span></a>
+  <a href="#about"><i></i><span>about</span></a>
   <a href="#experience"><i></i><span>experience</span></a>
   <a href="#skills"><i></i><span>toolkit</span></a>
   <a href="#credentials"><i></i><span>credentials</span></a>
@@ -460,10 +570,11 @@
   <div class="wrap hero-grid">
     <div class="reveal">
       <div class="status"><span class="pulse" aria-hidden="true"></span>Open to AI automation roles · Islamabad or remote</div>
-      <h1>I build AI agents that run the <em>workflow</em>, not just the chat.</h1>
-      <p class="hero-sub">AI &amp; automation engineer with two years of experience turning language models into working systems: <strong>lead qualification, email triage with human approval, RAG, voice AI and n8n pipelines</strong>.</p>
+      <h1>From trained models to agents that run the <em>workflow</em>.</h1>
+      <p class="rotator"><span class="vh">Specialisms: machine learning, deep learning, generative AI, agentic AI and automation.</span><span aria-hidden="true"><span class="rot-k">specialism:</span> <span class="rot-w" id="rotWord">Machine Learning</span><span class="rot-caret"></span></span></p>
+      <p class="hero-sub">AI engineer across the whole stack: <strong>machine learning, deep learning, generative AI, agentic AI and automation</strong>. I train models, build RAG and LLM apps, and ship agents and n8n pipelines that businesses run every day.</p>
       <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">See my work
+        <a href="#stack" class="btn btn-primary">Explore my stack
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
@@ -484,10 +595,10 @@
       <div class="cn cn-h cn-in cn-profile" id="cnProfile">
         <img src="profile.jpg" alt="Portrait of Ali Zia" width="700" height="959">
         <div>
-          <div class="cn-k">AI agent builder</div>
+          <div class="cn-k">AI engineer · ML → automation</div>
           <div class="cn-name">Ali Zia</div>
           <div class="cn-role">AI Automation Engineer · AI Engineer</div>
-          <div class="cn-chips"><span>LangGraph</span><span>n8n</span><span>MCP</span><span>RAG</span></div>
+          <div class="cn-chips"><span>ML</span><span>DL</span><span>GenAI</span><span>Agents</span><span>n8n</span></div>
           <div class="cn-state">● running · Islamabad</div>
         </div>
       </div>
@@ -506,10 +617,122 @@
   <div class="wrap proof-grid">
     <div class="proof-item"><div class="proof-num">2<small>yrs</small></div><div class="proof-label">Hands-on AI and automation engineering</div></div>
     <div class="proof-item"><div class="proof-num">62<small>%</small></div><div class="proof-label">Less lead-handling time for a client (4.5 to 1.7 hrs per 100 leads)</div></div>
-    <div class="proof-item"><div class="proof-num">6<small>+</small></div><div class="proof-label">Agent and automation projects shipped</div></div>
+    <div class="proof-item"><div class="proof-num">35</div><div class="proof-label">Public repos on GitHub, from ML notebooks to MCP servers</div></div>
     <div class="proof-item"><div class="proof-num">4</div><div class="proof-label">Certifications from Stanford, DeepLearning.AI and more</div></div>
   </div>
 </div>
+
+<!-- ================= STACK ================= -->
+<section id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="kicker">The full stack</div>
+        <h2 id="stack-title">One engineer, five layers of AI.</h2>
+      </div>
+      <p>Each layer builds on the one before it. Pick a layer to see the skills and the projects that prove them.</p>
+    </div>
+    <div class="stack reveal" id="stackBox" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">
+      <div class="st-track">
+        <div class="st-line" aria-hidden="true"><i id="stFill"></i><b id="stDot"></b></div>
+        <div class="st-tabs" role="tablist" aria-label="AI specialisms">
+        <button class="st-tab" role="tab" id="st-tab-ml" aria-controls="st-ml" aria-selected="true" tabindex="0" data-i="0" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">
+          <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.6" fill="currentColor"/><circle cx="13" cy="10" r="1.6" fill="currentColor"/><circle cx="17" cy="7" r="1.6" fill="currentColor"/><path d="M7 17 18 6" stroke-dasharray="2 2.5"/></svg></span><span class="st-n">01</span><span class="st-name">Machine Learning</span><span class="st-short" aria-hidden="true">ML</span><span class="st-sub">Models from data</span><span class="st-prog" aria-hidden="true"></span>
+        </button>
+        <button class="st-tab" role="tab" id="st-tab-dl" aria-controls="st-dl" aria-selected="false" tabindex="-1" data-i="1" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+          <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7.5 10 5.5M7 8l3 3.3M7 16l3-3.3M7 16.5l3 2M14 5.8l3.4 5M14 12h3M14 18.2l3.4-5"/></svg></span><span class="st-n">02</span><span class="st-name">Deep Learning</span><span class="st-short" aria-hidden="true">Deep L.</span><span class="st-sub">Vision, speech & sequences</span><span class="st-prog" aria-hidden="true"></span>
+        </button>
+        <button class="st-tab" role="tab" id="st-tab-genai" aria-controls="st-genai" aria-selected="false" tabindex="-1" data-i="2" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+          <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span class="st-n">03</span><span class="st-name">Generative AI</span><span class="st-short" aria-hidden="true">GenAI</span><span class="st-sub">LLMs, RAG & fine-tuning</span><span class="st-prog" aria-hidden="true"></span>
+        </button>
+        <button class="st-tab" role="tab" id="st-tab-agents" aria-controls="st-agents" aria-selected="false" tabindex="-1" data-i="3" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">
+          <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="6" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/><path d="M12 9v3M6.5 15v-3h11v3"/></svg></span><span class="st-n">04</span><span class="st-name">Agentic AI</span><span class="st-short" aria-hidden="true">Agents</span><span class="st-sub">Agents, tools & MCP</span><span class="st-prog" aria-hidden="true"></span>
+        </button>
+        <button class="st-tab" role="tab" id="st-tab-automation" aria-controls="st-automation" aria-selected="false" tabindex="-1" data-i="4" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">
+          <span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/><path d="M12.6 8.5 10.5 12h3l-2.1 3.5"/></svg></span><span class="st-n">05</span><span class="st-name">Automation</span><span class="st-short" aria-hidden="true">Automation</span><span class="st-sub">n8n, scraping & voice</span><span class="st-prog" aria-hidden="true"></span>
+        </button>
+        </div>
+      </div>
+      <div class="st-panels">
+      <div class="st-panel" role="tabpanel" id="st-ml" aria-labelledby="st-tab-ml" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">
+        <div class="st-left">
+          <div class="st-big">01 / Machine Learning</div>
+          <h3>Turning raw data into models that predict.</h3>
+          <p>Exploratory analysis, feature engineering and choosing between models on evidence: classification, regression and ensembles, evaluated properly.</p>
+          <div class="st-chips"><span>Python</span><span>pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Regression</span><span>Classification</span><span>Ensembles</span></div>
+        </div>
+        <div class="st-right">
+          <div class="st-proof-k">Proof on GitHub</div>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/titanic-survival-prediction" target="_blank" rel="noopener"><b>Titanic survival prediction</b><span>EDA, feature engineering and four classifiers compared</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/Crop-Yield_Prediction" target="_blank" rel="noopener"><b>Crop yield prediction</b><span>Regression vs. LSTM vs. a voting ensemble of both</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://coursera.org/verify/specialization/KT6YEVA63CNR" target="_blank" rel="noopener"><b>Machine Learning Specialization</b><span>Stanford University and Andrew Ng, 2024</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        </div>
+      </div>
+      <div class="st-panel" role="tabpanel" id="st-dl" aria-labelledby="st-tab-dl" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;" hidden>
+        <div class="st-left">
+          <div class="st-big">02 / Deep Learning</div>
+          <h3>Neural networks that see, listen and read.</h3>
+          <p>CNNs for images, LSTMs for sequences, YOLOv8 for detection and Transformers for language, built with TensorFlow, Keras and PyTorch.</p>
+          <div class="st-chips"><span>TensorFlow</span><span>Keras</span><span>PyTorch</span><span>CNNs</span><span>LSTMs</span><span>YOLOv8</span><span>OpenCV</span><span>MediaPipe</span><span>Transformers</span><span>Whisper</span></div>
+        </div>
+        <div class="st-right">
+          <div class="st-proof-k">Proof on GitHub</div>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/AI-Powered-Stenosis-Detection-FYP-" target="_blank" rel="noopener"><b>AI-powered stenosis detection</b><span>YOLOv8 finds artery narrowing in angiograms</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/Age-and-Gender-Prediction-using-CNN" target="_blank" rel="noopener"><b>Age & gender prediction</b><span>Multi-output CNN trained on 20,000+ face images</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/AI-powered-scam-call-dentification-tool" target="_blank" rel="noopener"><b>CallGuard Sentinel</b><span>Whisper speech-to-text and DistilBERT fraud scoring</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/RehabGaming" target="_blank" rel="noopener"><b>RehabGaming</b><span>Real-time pose tracking for physiotherapy games</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        </div>
+      </div>
+      <div class="st-panel" role="tabpanel" id="st-genai" aria-labelledby="st-tab-genai" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;" hidden>
+        <div class="st-left">
+          <div class="st-big">03 / Generative AI</div>
+          <h3>LLM apps grounded in your own data.</h3>
+          <p>RAG pipelines over PDFs and knowledge bases, structured outputs, vision models, and fine-tuning Llama 3.1 8B with QLoRA when prompting is not enough.</p>
+          <div class="st-chips"><span>LangChain</span><span>RAG pipelines</span><span>FAISS</span><span>ChromaDB</span><span>Pinecone</span><span>Gemini</span><span>LLaMA</span><span>Groq</span><span>Hugging Face</span><span>Unsloth QLoRA</span><span>Prompt engineering</span></div>
+        </div>
+        <div class="st-right">
+          <div class="st-proof-k">Proof on GitHub</div>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/llama-3.1-finetune" target="_blank" rel="noopener"><b>Llama 3.1 8B fine-tune</b><span>LoRA adapter trained in 4-bit with Unsloth and PEFT</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/chat-with-multiple-pdf-using-Gemini" target="_blank" rel="noopener"><b>Chat with multiple PDFs</b><span>FAISS retrieval and Gemini answers across documents</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/AI-MediCare" target="_blank" rel="noopener"><b>AI-MediCare</b><span>Medical Q&A over indexed PDFs with ChromaDB</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/medical-image-diagnosis-agent" target="_blank" rel="noopener"><b>Medical image diagnosis agent</b><span>Llama 3.2 90B Vision on Groq reads scans</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        </div>
+      </div>
+      <div class="st-panel" role="tabpanel" id="st-agents" aria-labelledby="st-tab-agents" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;" hidden>
+        <div class="st-left">
+          <div class="st-big">04 / Agentic AI</div>
+          <h3>Agents that plan, use tools and wait for a human yes.</h3>
+          <p>LangGraph state machines, multi-agent crews and MCP servers, built with the guardrails production needs: human approval, retries that never double-send, and tests.</p>
+          <div class="st-chips"><span>LangGraph</span><span>CrewAI</span><span>MCP</span><span>Multi-agent systems</span><span>Tool calling</span><span>Human-in-the-loop</span><span>pytest</span><span>GitHub Actions</span></div>
+        </div>
+        <div class="st-right">
+          <div class="st-proof-k">Proof on GitHub</div>
+            <a class="st-proof" href="#work"><b>Email triage agent</b><span>The featured case study: try the live demo below</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/neuralbridge" target="_blank" rel="noopener"><b>NeuralBridge</b><span>Hugging Face LLMs served as MCP tools and a REST API</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/ai-financial-multi-agent-system" target="_blank" rel="noopener"><b>AI financial multi-agent system</b><span>Agents combine Llama 3 70B with live web search</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/?tab=repositories&q=lang" target="_blank" rel="noopener"><b>LangChain & LangGraph lab</b><span>11 public repos, from prompts to parallel graphs</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        </div>
+      </div>
+      <div class="st-panel" role="tabpanel" id="st-automation" aria-labelledby="st-tab-automation" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;" hidden>
+        <div class="st-left">
+          <div class="st-big">05 / Automation</div>
+          <h3>Workflows that run the business every day.</h3>
+          <p>n8n pipelines, scraping and data enrichment, CRM routing and voice AI, connected to the APIs a team already uses.</p>
+          <div class="st-chips"><span>n8n</span><span>Zapier</span><span>Apify</span><span>Playwright</span><span>Selenium</span><span>Webhooks</span><span>Supabase</span><span>LiveKit</span><span>Deepgram</span><span>VAPI</span></div>
+        </div>
+        <div class="st-right">
+          <div class="st-proof-k">Proof on GitHub</div>
+            <a class="st-proof" href="#experience"><b>Lead qualification at TrySoftAI</b><span>62% less lead-handling time for a client</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/n8n-agentic-booking-system" target="_blank" rel="noopener"><b>Agentic appointment booking</b><span>n8n agents answer, check calendars and book</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/n8n-business-enrichment-pipeline" target="_blank" rel="noopener"><b>Business data enrichment</b><span>Google Maps leads enriched with emails and socials</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            <a class="st-proof" href="https://github.com/Ali-Zia3500/n8n-web-scraping-automation" target="_blank" rel="noopener"><b>Website scraper automation</b><span>Crawls a whole site into one clean dataset</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+        </div>
+      </div>
+      </div>
+      <div class="st-foot"><span class="mono" id="stStatus">auto tour · next layer every 6 s</span><button class="run-toggle" id="stPause" type="button" aria-pressed="false"><span>pause tour</span></button></div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= CASE STUDY ================= -->
 <section id="work">
@@ -587,73 +810,193 @@
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <div class="kicker">More projects</div>
-        <h2 id="projects-title">Systems, not scripts.</h2>
+        <div class="kicker">Projects</div>
+        <h2 id="projects-title">18 projects across all five layers.</h2>
       </div>
-      <p>From n8n agents that book real appointments to clinical imaging.</p>
+      <p>From a Titanic notebook to MCP servers. Filter by layer; every card links to the code.</p>
     </div>
-
-    <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI agents</button>
-      <button class="filter" type="button" data-filter="automation" aria-pressed="false">Automation</button>
-      <button class="filter" type="button" data-filter="ml" aria-pressed="false">ML &amp; vision</button>
+    <div class="filters reveal" role="group" aria-label="Filter projects by layer">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <small>18</small></button>
+      <button class="filter" type="button" data-filter="ml" aria-pressed="false" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">Machine learning <small>2</small></button>
+      <button class="filter" type="button" data-filter="dl" aria-pressed="false" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning <small>6</small></button>
+      <button class="filter" type="button" data-filter="genai" aria-pressed="false" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI & LLMs <small>7</small></button>
+      <button class="filter" type="button" data-filter="agents" aria-pressed="false" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agentic AI <small>5</small></button>
+      <button class="filter" type="button" data-filter="automation" aria-pressed="false" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">Automation <small>4</small></button>
     </div>
-
     <div class="grid" id="projectGrid">
-      <article class="card reveal" data-cat="agents automation">
-        <div class="card-top"><div class="card-icon" aria-hidden="true">📅</div><span class="card-cat">n8n · Agents</span></div>
-        <h3>Agentic Appointment Booking</h3>
-        <p>A main agent answers questions from a RAG knowledge base, and hands booking requests to a booking agent that checks live availability and confirms by calendar and email.</p>
-        <div class="card-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">Groq</span><span class="tag">Gemini</span><span class="tag">Supabase</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/n8n-agentic-booking-system" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </article>
-
-      <article class="card reveal" data-cat="automation">
-        <div class="card-top"><div class="card-icon" aria-hidden="true">🔎</div><span class="card-cat">n8n · Lead gen</span></div>
-        <h3>Business Data Enrichment Pipeline</h3>
-        <p>Discovers businesses on Google Maps, then finds their social links and emails from the website first, with a Google Search fallback, cleaned by custom JavaScript parsers.</p>
-        <div class="card-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">Apify</span><span class="tag">Supabase</span><span class="tag">JavaScript</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/n8n-business-enrichment-pipeline" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </article>
-
-      <article class="card reveal" data-cat="agents">
-        <div class="card-top"><div class="card-icon" aria-hidden="true">📈</div><span class="card-cat">Multi-agent</span></div>
-        <h3>AI Financial Multi-Agent System</h3>
-        <p>Agents answer financial questions in a Streamlit app, combining Groq's Llama 3 70B with live Google Search and DuckDuckGo lookups.</p>
-        <div class="card-foot"><div class="tags"><span class="tag">Llama 3 70B</span><span class="tag">Streamlit</span><span class="tag">Search APIs</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/ai-financial-multi-agent-system" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </article>
-
-      <article class="card reveal" data-cat="ml">
-        <div class="card-top"><div class="card-icon" aria-hidden="true">🛡️</div><span class="card-cat">Speech · NLP</span></div>
-        <h3>CallGuard Sentinel</h3>
-        <p>Real-time scam-call detection: Whisper turns speech into text, and a fine-tuned DistilBERT with NLTK scores the fraud risk, served through Flask.</p>
-        <div class="card-foot"><div class="tags"><span class="tag">Whisper</span><span class="tag">DistilBERT</span><span class="tag">Flask</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/AI-powered-scam-call-dentification-tool" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </article>
-
-      <article class="card reveal" data-cat="ml">
-        <div class="card-top"><div class="card-icon" aria-hidden="true">🩺</div><span class="card-cat">Vision · Final year</span></div>
-        <h3>AI-Powered Stenosis Detection</h3>
-        <p>A YOLOv8 model localizes arterial stenosis in angiogram images, and LLaMA 3.1 via Groq turns the detections into a clinical report a doctor can read.</p>
-        <div class="card-foot"><div class="tags"><span class="tag">YOLOv8</span><span class="tag">LLaMA 3.1</span><span class="tag">Flask</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/AI-Powered-Stenosis-Detection-FYP-" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </article>
-
-      <article class="card reveal" data-cat="agents automation">
+      <article class="card reveal" data-cat="agents automation" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">
         <div class="card-top"><div class="card-icon" aria-hidden="true">✉️</div><span class="card-cat">LangGraph · MCP</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agents</span><span class="stage-pill" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">Automation</span></div>
         <h3>Email Triage Agent</h3>
         <p>The featured case study above: Gmail triage with human approval, an MCP server, SQLite checkpoints, and an offline demo you can run in one command.</p>
         <div class="card-foot"><div class="tags"><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">pytest</span></div>
-          <a class="link-arrow" href="https://github.com/Ali-Zia3500/email-agent-mcp-server" target="_blank" rel="noopener">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/email-agent-mcp-server" target="_blank" rel="noopener" aria-label="Code for Email Triage Agent">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </article>
+      <article class="card reveal" data-cat="agents automation" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">📅</div><span class="card-cat">n8n · Agents</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agents</span><span class="stage-pill" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">Automation</span></div>
+        <h3>Agentic Appointment Booking</h3>
+        <p>A main agent answers questions from a RAG knowledge base, and hands booking requests to a booking agent that checks live availability and confirms by calendar and email.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">Groq</span><span class="tag">Gemini</span><span class="tag">Supabase</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/n8n-agentic-booking-system" target="_blank" rel="noopener" aria-label="Code for Agentic Appointment Booking">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="dl genai" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🩺</div><span class="card-cat">Vision · Final year</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span></div>
+        <h3>AI-Powered Stenosis Detection</h3>
+        <p>A YOLOv8 model localizes arterial stenosis in angiogram images, and LLaMA 3.1 via Groq turns the detections into a clinical report a doctor can read.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">YOLOv8</span><span class="tag">LLaMA 3.1</span><span class="tag">Flask</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/AI-Powered-Stenosis-Detection-FYP-" target="_blank" rel="noopener" aria-label="Code for AI-Powered Stenosis Detection">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🦙</div><span class="card-cat">Fine-tuning</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span></div>
+        <h3>Llama 3.1 8B Fine-tune</h3>
+        <p>A LoRA adapter for Llama 3.1 8B, trained in 4-bit with Unsloth and PEFT on a custom domain dataset.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">Unsloth</span><span class="tag">QLoRA</span><span class="tag">PEFT</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/llama-3.1-finetune" target="_blank" rel="noopener" aria-label="Code for Llama 3.1 8B Fine-tune">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai agents" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🌉</div><span class="card-cat">MCP · FastAPI</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span><span class="stage-pill" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agents</span></div>
+        <h3>NeuralBridge</h3>
+        <p>Serves hosted Hugging Face LLMs two ways: as MCP tools for Claude and other agents, and as a REST API, with automatic model fallback and a response cache.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">FastMCP</span><span class="tag">FastAPI</span><span class="tag">Hugging Face</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/neuralbridge" target="_blank" rel="noopener" aria-label="Code for NeuralBridge">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="automation" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🔎</div><span class="card-cat">n8n · Lead gen</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">Automation</span></div>
+        <h3>Business Data Enrichment Pipeline</h3>
+        <p>Discovers businesses on Google Maps, then finds their social links and emails from the website first, with a Google Search fallback, cleaned by custom JavaScript parsers.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">Apify</span><span class="tag">Supabase</span><span class="tag">JavaScript</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/n8n-business-enrichment-pipeline" target="_blank" rel="noopener" aria-label="Code for Business Data Enrichment Pipeline">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="ml" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🌾</div><span class="card-cat">Regression · LSTM</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">ML</span></div>
+        <h3>Crop Yield Prediction</h3>
+        <p>Predicts crop yield from rainfall, temperature and pesticide data, comparing a regression model, an LSTM and a voting ensemble of the two.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">LSTM</span><span class="tag">Ensembles</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/Crop-Yield_Prediction" target="_blank" rel="noopener" aria-label="Code for Crop Yield Prediction">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="dl" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🛡️</div><span class="card-cat">Speech · NLP</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span></div>
+        <h3>CallGuard Sentinel</h3>
+        <p>Real-time scam-call detection: Whisper turns speech into text, and a fine-tuned DistilBERT with NLTK scores the fraud risk, served through Flask.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">Whisper</span><span class="tag">DistilBERT</span><span class="tag">Flask</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/AI-powered-scam-call-dentification-tool" target="_blank" rel="noopener" aria-label="Code for CallGuard Sentinel">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">📚</div><span class="card-cat">RAG</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span></div>
+        <h3>Chat with Multiple PDFs</h3>
+        <p>Upload several PDFs and ask questions across them: the text is chunked, embedded into a FAISS index and answered by Gemini.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Gemini</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/chat-with-multiple-pdf-using-Gemini" target="_blank" rel="noopener" aria-label="Code for Chat with Multiple PDFs">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="agents" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">📈</div><span class="card-cat">Multi-agent</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agents</span></div>
+        <h3>AI Financial Multi-Agent System</h3>
+        <p>Agents answer financial questions in a Streamlit app, combining Groq's Llama 3 70B with live Google Search and DuckDuckGo lookups.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">Llama 3 70B</span><span class="tag">Streamlit</span><span class="tag">Search APIs</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/ai-financial-multi-agent-system" target="_blank" rel="noopener" aria-label="Code for AI Financial Multi-Agent System">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai dl" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🩻</div><span class="card-cat">Vision LLM</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span></div>
+        <h3>Medical Image Diagnosis Agent</h3>
+        <p>Upload a scan and Llama 3.2 90B Vision on Groq returns a structured, radiology-style analysis with findings and severity. For education only.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">Llama 3.2 Vision</span><span class="tag">Groq</span><span class="tag">Streamlit</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/medical-image-diagnosis-agent" target="_blank" rel="noopener" aria-label="Code for Medical Image Diagnosis Agent">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">💊</div><span class="card-cat">RAG · Health</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span></div>
+        <h3>AI-MediCare</h3>
+        <p>An educational medical assistant: answers come from indexed medical PDFs through ChromaDB retrieval and Gemini.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Gemini</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/AI-MediCare" target="_blank" rel="noopener" aria-label="Code for AI-MediCare">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="dl" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🏃</div><span class="card-cat">Pose estimation</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span></div>
+        <h3>RehabGaming</h3>
+        <p>A physiotherapy game: MediaPipe tracks the patient's pose in the browser, scores each repetition, and lets therapists monitor progress.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">MediaPipe</span><span class="tag">Flask</span><span class="tag">Chart.js</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/RehabGaming" target="_blank" rel="noopener" aria-label="Code for RehabGaming">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="dl" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🙂</div><span class="card-cat">CNN</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span></div>
+        <h3>Age & Gender Prediction</h3>
+        <p>A multi-output CNN trained on 20,000+ UTKFace images that classifies gender and estimates age from a single face photo.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">CNN</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/Age-and-Gender-Prediction-using-CNN" target="_blank" rel="noopener" aria-label="Code for Age & Gender Prediction">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="dl" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">👕</div><span class="card-cat">CNN</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;">Deep learning</span></div>
+        <h3>Fashion-MNIST Classifiers</h3>
+        <p>Three TensorFlow models of growing depth, compared on 70,000 clothing images across 10 classes.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/fashion-mnist-tensorflow-classification-models" target="_blank" rel="noopener" aria-label="Code for Fashion-MNIST Classifiers">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="ml" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🚢</div><span class="card-cat">Classification</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;">ML</span></div>
+        <h3>Titanic Survival Prediction</h3>
+        <p>EDA, feature engineering and four classifiers (logistic regression, decision tree, random forest and gradient boosting) compared on the Titanic dataset.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">pandas</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/titanic-survival-prediction" target="_blank" rel="noopener" aria-label="Code for Titanic Survival Prediction">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="automation" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🕸️</div><span class="card-cat">n8n · Scraping</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;">Automation</span></div>
+        <h3>Website Scraper Automation</h3>
+        <p>Crawls a whole website, cleans every page and saves one structured dataset to Google Docs, ready for RAG or SEO research.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">Google Docs</span><span class="tag">HTTP</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/n8n-web-scraping-automation" target="_blank" rel="noopener" aria-label="Code for Website Scraper Automation">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="card reveal" data-cat="genai agents" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🔗</div><span class="card-cat">Learning in public</span></div>
+        <div class="pills"><span class="stage-pill" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;">GenAI</span><span class="stage-pill" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;">Agents</span></div>
+        <h3>LangChain & LangGraph Lab</h3>
+        <p>A series of 11 public repos working through LangChain models, prompts, parsers, runnables, loaders, splitters, retrievers and LangGraph workflows.</p>
+        <div class="card-foot"><div class="tags"><span class="tag">LangChain</span><span class="tag">LangGraph</span></div>
+          <a class="link-arrow" href="https://github.com/Ali-Zia3500/?tab=repositories&q=lang" target="_blank" rel="noopener" aria-label="Code for LangChain & LangGraph Lab">Code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+    </div>
+    <div class="more-wrap"><button class="btn btn-ghost" id="moreBtn" type="button">Show all 18 projects</button></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="kicker">About</div>
+      <h2 id="about-title">From notebooks to production.</h2>
+      <p class="about-lead">I started with classical machine learning and computer vision during my BS in Artificial Intelligence, where my final-year project detected heart stenosis with YOLOv8. Large language models pulled me into RAG and fine-tuning, and today I build agents and automations that businesses run every day.</p>
+      <p class="about-lead">What I care about most is the step most demos skip: making AI safe to run. That means structured outputs, a human approval step where it matters, retries that never send twice, and tests on every push.</p>
+      <div class="hero-cta" style="margin:26px 0 0;">
+        <a class="btn btn-primary" href="mailto:alizia3500@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/Ali-Zia3500" target="_blank" rel="noopener">See all repos on GitHub</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact reveal" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;"><span class="fact-k">Who</span><b>AI engineer in Islamabad</b><p>BS Artificial Intelligence, 2021 to 2025. Open to on-site or remote roles.</p></div>
+      <div class="fact reveal" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;"><span class="fact-k">What</span><b>AI from model to production</b><p>Train and evaluate models, build LLM and RAG apps, and ship agents and n8n automations.</p></div>
+      <div class="fact reveal" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;"><span class="fact-k">Strength</span><b>Agents you can trust</b><p>Human-in-the-loop design, guardrails and tested pipelines, not just a working demo.</p></div>
+      <div class="fact reveal" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;"><span class="fact-k">Impact</span><b>62% less lead-handling time</b><p>For a client's lead-qualification workflow: 4.5 to 1.7 hours per 100 leads.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section id="experience" aria-labelledby="exp-title">
+<section class="alt" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
     <div class="head reveal">
       <div>
@@ -705,33 +1048,35 @@
 </section>
 
 <!-- ================= SKILLS ================= -->
-<section class="alt" id="skills" aria-labelledby="skills-title">
+<section id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="head reveal">
       <div>
         <div class="kicker">Toolkit</div>
         <h2 id="skills-title">What's actually in the stack.</h2>
       </div>
+      <p>Grouped by layer. Every tool here appears in the projects or roles above.</p>
     </div>
+  </div>
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="mq-row"><div class="mq-track"><span>Python</span><span>Scikit-learn</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Feature engineering</span><span>Ensembles</span><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>YOLOv8</span><span>MediaPipe</span><span>Transformers</span><span>Whisper</span><span>LangChain</span><span>RAG pipelines</span><span>Prompt engineering</span><span>Gemini</span><span>LLaMA</span><span>Groq</span><span>Hugging Face</span><span>Unsloth QLoRA</span><span>FAISS</span><span>Pinecone</span><span>ChromaDB</span><span>LangGraph</span><span>Python</span><span>Scikit-learn</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Feature engineering</span><span>Ensembles</span><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>YOLOv8</span><span>MediaPipe</span><span>Transformers</span><span>Whisper</span><span>LangChain</span><span>RAG pipelines</span><span>Prompt engineering</span><span>Gemini</span><span>LLaMA</span><span>Groq</span><span>Hugging Face</span><span>Unsloth QLoRA</span><span>FAISS</span><span>Pinecone</span><span>ChromaDB</span><span>LangGraph</span></div></div>
+    <div class="mq-row rev"><div class="mq-track"><span>CrewAI</span><span>MCP</span><span>Multi-agent systems</span><span>Tool calling</span><span>Human-in-the-loop</span><span>n8n</span><span>Zapier</span><span>Apify</span><span>Selenium</span><span>Playwright</span><span>LiveKit</span><span>Deepgram</span><span>VAPI</span><span>FastAPI</span><span>Flask</span><span>Pydantic</span><span>Supabase</span><span>MySQL</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span><span>MLflow</span><span>DVC</span><span>Git</span><span>AWS (basic)</span><span>C++</span><span>HTML/CSS</span><span>CrewAI</span><span>MCP</span><span>Multi-agent systems</span><span>Tool calling</span><span>Human-in-the-loop</span><span>n8n</span><span>Zapier</span><span>Apify</span><span>Selenium</span><span>Playwright</span><span>LiveKit</span><span>Deepgram</span><span>VAPI</span><span>FastAPI</span><span>Flask</span><span>Pydantic</span><span>Supabase</span><span>MySQL</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span><span>MLflow</span><span>DVC</span><span>Git</span><span>AWS (basic)</span><span>C++</span><span>HTML/CSS</span></div></div>
+  </div>
+  <div class="wrap">
+    <div class="mq-ctl"><button class="run-toggle" id="mqToggle" type="button" aria-pressed="false"><span>pause motion</span></button></div>
     <div class="skills">
-      <div class="skill-box reveal"><h3><span aria-hidden="true">🤖</span>Agentic &amp; generative AI</h3><div class="chips">
-        <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">MCP</span><span class="chip">RAG pipelines</span><span class="chip">Multi-agent systems</span><span class="chip">Prompt engineering</span><span class="chip">Gemini</span><span class="chip">LLaMA</span></div></div>
-      <div class="skill-box reveal"><h3><span aria-hidden="true">⚡</span>Automation &amp; voice</h3><div class="chips">
-        <span class="chip">n8n</span><span class="chip">Zapier</span><span class="chip">Apify</span><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">LiveKit</span><span class="chip">Deepgram</span><span class="chip">VAPI</span></div></div>
-      <div class="skill-box reveal"><h3><span aria-hidden="true">🛠️</span>Backend &amp; MLOps</h3><div class="chips">
-        <span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Pydantic</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">MLflow</span><span class="chip">DVC</span><span class="chip">Git</span><span class="chip">Supabase</span></div></div>
-      <div class="skill-box reveal"><h3><span aria-hidden="true">🧠</span>ML &amp; deep learning</h3><div class="chips">
-        <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Scikit-learn</span><span class="chip">OpenCV</span><span class="chip">Transformers</span></div></div>
-      <div class="skill-box reveal"><h3><span aria-hidden="true">🗄️</span>Data &amp; vector stores</h3><div class="chips">
-        <span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">ChromaDB</span><span class="chip">MySQL</span></div></div>
-      <div class="skill-box reveal"><h3><span aria-hidden="true">💻</span>Languages &amp; platforms</h3><div class="chips">
-        <span class="chip">Python</span><span class="chip">C++</span><span class="chip">HTML/CSS</span><span class="chip">AWS (basic)</span><span class="chip">Hugging Face</span><span class="chip">Colab</span><span class="chip">Kaggle</span></div></div>
+      <div class="skill-box reveal" style="--c:#2563eb;--ct:#1d4ed8;--cd:#93c5fd;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.6" fill="currentColor"/><circle cx="13" cy="10" r="1.6" fill="currentColor"/><circle cx="17" cy="7" r="1.6" fill="currentColor"/><path d="M7 17 18 6" stroke-dasharray="2 2.5"/></svg></span>Machine learning</h3><div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Feature engineering</span><span class="chip">Ensembles</span></div></div>
+      <div class="skill-box reveal" style="--c:#7c3aed;--ct:#6d28d9;--cd:#c4b5fd;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7.5 10 5.5M7 8l3 3.3M7 16l3-3.3M7 16.5l3 2M14 5.8l3.4 5M14 12h3M14 18.2l3.4-5"/></svg></span>Deep learning & vision</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">OpenCV</span><span class="chip">YOLOv8</span><span class="chip">MediaPipe</span><span class="chip">Transformers</span><span class="chip">Whisper</span></div></div>
+      <div class="skill-box reveal" style="--c:#db2777;--ct:#be185d;--cd:#f9a8d4;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>Generative AI & LLMs</h3><div class="chips"><span class="chip">LangChain</span><span class="chip">RAG pipelines</span><span class="chip">Prompt engineering</span><span class="chip">Gemini</span><span class="chip">LLaMA</span><span class="chip">Groq</span><span class="chip">Hugging Face</span><span class="chip">Unsloth QLoRA</span><span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">ChromaDB</span></div></div>
+      <div class="skill-box reveal" style="--c:#ff5a1f;--ct:#c2410c;--cd:#ff8a5c;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="6" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="15" width="7" height="6" rx="2"/><path d="M12 9v3M6.5 15v-3h11v3"/></svg></span>Agentic AI</h3><div class="chips"><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">MCP</span><span class="chip">Multi-agent systems</span><span class="chip">Tool calling</span><span class="chip">Human-in-the-loop</span></div></div>
+      <div class="skill-box reveal" style="--c:#16a34a;--ct:#15803d;--cd:#4ade80;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/><path d="M12.6 8.5 10.5 12h3l-2.1 3.5"/></svg></span>Automation & voice</h3><div class="chips"><span class="chip">n8n</span><span class="chip">Zapier</span><span class="chip">Apify</span><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">LiveKit</span><span class="chip">Deepgram</span><span class="chip">VAPI</span></div></div>
+      <div class="skill-box reveal" style="--c:#64748b;--ct:#475569;--cd:#cbd5e1;"><h3><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>Engineering & MLOps</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Pydantic</span><span class="chip">Supabase</span><span class="chip">MySQL</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">MLflow</span><span class="chip">DVC</span><span class="chip">Git</span><span class="chip">AWS (basic)</span><span class="chip">C++</span><span class="chip">HTML/CSS</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- ================= CREDENTIALS ================= -->
-<section id="credentials" aria-labelledby="cred-title">
+<section class="alt" id="credentials" aria-labelledby="cred-title">
   <div class="wrap">
     <div class="head reveal">
       <div>
@@ -796,15 +1141,18 @@
   links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
 
-  // Project filters
-  var filters = document.querySelectorAll('.filter'), cards = document.querySelectorAll('#projectGrid .card');
+  // Project filters (9 shown first; a filter always shows every match)
+  var filters = document.querySelectorAll('.filter'), cards = document.querySelectorAll('#projectGrid .card'), moreBtn = document.getElementById('moreBtn'), expanded = false, curF = 'all';
+  function applyFilter(f){
+    curF = f;
+    cards.forEach(function(c, i){ var hit = f === 'all' || c.dataset.cat.split(' ').indexOf(f) !== -1; c.hidden = !hit || (f === 'all' && !expanded && i >= 9); });
+    moreBtn.hidden = f !== 'all' || expanded;
+  }
   filters.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var f = btn.dataset.filter;
-      filters.forEach(function(b){ b.setAttribute('aria-pressed', b === btn); });
-      cards.forEach(function(c){ c.hidden = f !== 'all' && c.dataset.cat.split(' ').indexOf(f) === -1; });
-    });
+    btn.addEventListener('click', function(){ filters.forEach(function(b){ b.setAttribute('aria-pressed', b === btn); }); applyFilter(btn.dataset.filter); });
   });
+  moreBtn.addEventListener('click', function(){ expanded = true; applyFilter(curF); var nxt = cards[9]; if(nxt){ var a = nxt.querySelector('a'); if(a) a.focus({ preventScroll:true }); } });
+  applyFilter('all');
 
   // Reveal on scroll
   var io = new IntersectionObserver(function(entries){
@@ -814,7 +1162,7 @@
 
   // Nav border on scroll + active link
   var nav = document.getElementById('nav'), navLinks = links.querySelectorAll('a');
-  var sections = ['work','experience','skills','credentials','contact'].map(function(id){ return document.getElementById(id); });
+  var sections = ['stack','work','projects','about','experience','skills','credentials','contact'].map(function(id){ return document.getElementById(id); });
   function onScroll(){
     nav.classList.toggle('scrolled', window.scrollY > 8);
     var current = '';
@@ -991,7 +1339,7 @@
       setStep('read', 'done', 'parsed'); log('read_email → subject, sender and thread_id parsed');
       setStep('classify', 'running', 'thinking…'); await wait(900); if(id !== runId) return;
       var c = document.createElement('div'); c.className = 'cls';
-      c.innerHTML = '<span class="chip' + (m.important ? ' imp' : '') + '">' + (m.important ? 'important' : 'not important') + '</span><span class="chip">category: ' + esc(m.category) + '</span><span class="chip">urgency: ' + esc(m.urgency) + '</span>';
+      c.innerHTML = '<span class="dchip' + (m.important ? ' imp' : '') + '">' + (m.important ? 'important' : 'not important') + '</span><span class="dchip">category: ' + esc(m.category) + '</span><span class="dchip">urgency: ' + esc(m.urgency) + '</span>';
       stage.appendChild(c);
       setStep('classify', 'done', m.category);
       log('classify_intent → {important: <em>' + m.important + '</em>, category: "' + esc(m.category) + '", urgency: "' + m.urgency + '"}');
@@ -1135,6 +1483,82 @@
       paused = !paused; tog.setAttribute('aria-pressed', paused); cv.classList.toggle('paused', paused);
       tog.querySelector('span').textContent = paused ? 'paused · play' : 'active · pause';
     });
+  })();
+
+  // ===== Full-stack tour, specialism rotator, marquee =====
+  (function(){
+    var box = document.getElementById('stackBox'); if(!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('.st-tab')), fill = document.getElementById('stFill'), dot = document.getElementById('stDot');
+    var pauseBtn = document.getElementById('stPause'), status = document.getElementById('stStatus');
+    var cur = 0, timer = null, stopped = false, hover = false, seen = false;
+    function geo(){
+      var line = box.querySelector('.st-line').getBoundingClientRect(), t = tabs[cur].querySelector('.st-ic').getBoundingClientRect();
+      var x = t.left + t.width / 2 - line.left; fill.style.width = Math.max(0, x) + 'px'; dot.style.left = x + 'px';
+      fill.style.backgroundSize = line.width + 'px 100%';
+    }
+    function show(i, focus){
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function(t, k){
+        var on = k === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      box.setAttribute('style', tabs[cur].getAttribute('style'));
+      var panel = document.getElementById(tabs[cur].getAttribute('aria-controls'));
+      panel.querySelectorAll('.st-chips span').forEach(function(c, k){ c.style.setProperty('--k', k); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
+      var pr = tabs[cur].querySelector('.st-prog'); pr.style.display = 'none'; void pr.offsetWidth; pr.style.display = '';
+      geo(); if(focus) tabs[cur].focus();
+      schedule();
+    }
+    function running(){ return !stopped && !hover && seen; }
+    function schedule(){
+      clearTimeout(timer);
+      box.classList.toggle('touring', !stopped && seen); box.classList.toggle('held', hover);
+      if(running()) timer = setTimeout(function(){ show(cur + 1); }, 6000);
+    }
+    function stop(){ stopped = true; pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.querySelector('span').textContent = 'resume tour'; status.textContent = 'tour paused · pick any layer'; schedule(); }
+    tabs.forEach(function(t, k){
+      t.addEventListener('click', function(){ stop(); show(k); });
+      t.addEventListener('keydown', function(e){
+        var d = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key];
+        if(d){ e.preventDefault(); stop(); show(cur + d, true); }
+        else if(e.key === 'Home'){ e.preventDefault(); stop(); show(0, true); }
+        else if(e.key === 'End'){ e.preventDefault(); stop(); show(tabs.length - 1, true); }
+      });
+    });
+    pauseBtn.addEventListener('click', function(){
+      if(stopped){ stopped = false; pauseBtn.setAttribute('aria-pressed', 'false'); pauseBtn.querySelector('span').textContent = 'pause tour'; status.textContent = 'auto tour · next layer every 6 s'; show(cur + 1); }
+      else stop();
+    });
+    box.addEventListener('mouseenter', function(){ hover = true; schedule(); });
+    box.addEventListener('mouseleave', function(){ hover = false; if(!stopped) show(cur); });
+    box.addEventListener('focusin', function(e){ if(e.target !== pauseBtn && !stopped) stop(); });
+    new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if(v !== seen){ seen = v; if(v && !stopped) show(cur); else schedule(); } }, { threshold:.35 }).observe(box);
+    addEventListener('resize', geo); if(document.fonts && document.fonts.ready) document.fonts.ready.then(geo);
+    show(0);
+  })();
+
+  (function(){
+    var w = document.getElementById('rotWord'); if(!w) return;
+    var words = [['Machine Learning','#1d4ed8','#93c5fd'],['Deep Learning','#6d28d9','#c4b5fd'],['Generative AI','#be185d','#f9a8d4'],['Agentic AI','#c2410c','#ff8a5c'],['Automation','#15803d','#4ade80']];
+    var i = 0, txt = words[0][0], cv = document.getElementById('canvas');
+    function color(){ var dark = document.documentElement.dataset.theme === 'dark'; w.style.color = words[i][dark ? 2 : 1]; }
+    color();
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    (async function loop(){
+      while(true){
+        await wait(1800);
+        if(cv && cv.classList.contains('paused')) continue;
+        for(var n = txt.length; n >= 0; n--){ w.textContent = txt.slice(0, n); await wait(28); }
+        i = (i + 1) % words.length; txt = words[i][0]; color();
+        for(var m = 1; m <= txt.length; m++){ w.textContent = txt.slice(0, m); await wait(55); }
+      }
+    })();
+    new MutationObserver(color).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+  })();
+
+  (function(){
+    var mq = document.getElementById('marquee'), b = document.getElementById('mqToggle'); if(!mq || !b) return;
+    b.addEventListener('click', function(){ var off = !mq.classList.contains('stopped'); mq.classList.toggle('stopped', off); b.setAttribute('aria-pressed', off); b.querySelector('span').textContent = off ? 'play motion' : 'pause motion'; });
   })();
 </script>
 </body>
