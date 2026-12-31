@@ -251,7 +251,10 @@
   .canvas{ position:relative; width:100%; max-width:470px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); padding:16px 18px 14px; overflow:hidden; }
   .canvas::before{ content:''; position:absolute; inset:0; background-image:radial-gradient(var(--line-2) 1px, transparent 1px); background-size:18px 18px; opacity:.75; pointer-events:none; }
   .canvas-bar{ position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--ink-3); font-size:11.5px; margin-bottom:20px; }
-  .canvas-bar .on{ color:var(--ok-ink); }
+  .run-toggle{ font:inherit; font-size:11.5px; color:var(--ok-ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px 10px; cursor:pointer; }
+  .run-toggle:hover{ border-color:var(--line-2); }
+  .canvas.paused .run-toggle{ color:var(--ink-3); }
+  .canvas.paused .live-dot{ animation:none; background:var(--ink-3); }
   .live-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ok); margin-right:8px; vertical-align:1px; animation:ping 2s infinite; }
   .wires{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible; }
   .wire{ fill:none; stroke:color-mix(in srgb, var(--ink-3) 55%, var(--card)); stroke-width:2; transition:stroke .2s; }
@@ -411,7 +414,7 @@
   @media (prefers-reduced-motion: reduce){
     .anim .hero h1 .w, .anim .canvas .cn{ opacity:1; animation:none; filter:none; transform:none; }
     .anim .hero h1 em::after{ animation:none; transform:none; }
-    .canvas .cn{ transition:none; } .wire.drawing{ transition:none; } .btn svg{ transition:none; }
+    .wire.drawing{ transition:none; } .btn svg{ transition:none; }
   }
 </style>
 </head>
@@ -472,7 +475,7 @@
     </div>
 
     <div class="canvas reveal" id="canvas" role="group" aria-label="This page drawn as a workflow">
-      <div class="canvas-bar mono"><span><span class="live-dot" aria-hidden="true"></span>workflow · ali_zia.portfolio</span><span class="on">active</span></div>
+      <div class="canvas-bar mono"><span><span class="live-dot" aria-hidden="true"></span>workflow · ali_zia.portfolio</span><button class="run-toggle" id="runToggle" type="button" aria-pressed="false" aria-label="Pause the workflow animation"><span>active · pause</span></button></div>
       <svg class="wires" id="wires" aria-hidden="true"></svg>
       <div class="cn cn-h cn-trigger" id="cnTrigger">
         <span class="cn-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
@@ -883,7 +886,7 @@
         if(!e.isIntersecting) return;
         var b = e.target.querySelector('.exec'); kio.unobserve(e.target);
         b.textContent = 'running…'; b.classList.add('on');
-        setTimeout(function(){ b.textContent = '✓ success'; b.classList.add('ok'); }, reduceMotion ? 0 : 700);
+        setTimeout(function(){ b.textContent = '✓ success'; b.classList.add('ok'); }, 700);
       });
     }, { threshold: 1 });
     document.querySelectorAll('main section[id] .kicker').forEach(function(k){
@@ -919,7 +922,7 @@
     document.querySelectorAll('#steps .step').forEach(function(li){ steps[li.dataset.step] = li; });
 
     function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-    function wait(ms){ return new Promise(function(r){ setTimeout(r, reduceMotion ? 0 : ms); }); }
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
     function setStep(k, state, text){ var li = steps[k]; li.className = 'step' + (state ? ' ' + state : ''); li.querySelector('small').textContent = text || state || 'idle'; }
     function log(html){
       if(logEl.querySelector('.idle')) logEl.innerHTML = '';
@@ -961,8 +964,7 @@
       var box = stage.querySelector('.draft');
       if(!box){ box = document.createElement('div'); box.className = 'draft'; box.innerHTML = '<div class="draft-label">draft_response</div><div class="draft-text"></div>'; stage.appendChild(box); }
       var el = box.querySelector('.draft-text'); el.textContent = '';
-      if(reduceMotion){ el.textContent = text; }
-      else {
+      {
         el.classList.add('typing');
         for(var n = 0; n < text.length; n += 3){ if(id !== runId) return false; el.textContent = text.slice(0, n + 3); await wait(12); }
         el.classList.remove('typing');
@@ -1072,7 +1074,7 @@
       es.forEach(function(e){
         if(!e.isIntersecting) return; cio.unobserve(e.target);
         var t = e.target.firstChild; if(!t || t.nodeType !== 3) return;
-        var end = parseInt(t.textContent, 10); if(isNaN(end) || reduceMotion) return;
+        var end = parseInt(t.textContent, 10); if(isNaN(end)) return;
         var t0 = performance.now(), dur = 1300;
         (function step(now){
           var k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
@@ -1091,11 +1093,11 @@
     // Hero workflow: draw wires once, then "execute" the graph on a loop
     var cv = document.getElementById('canvas'), svg = document.getElementById('wires');
     if(!cv || !svg) return;
-    if(reduceMotion){ svg.style.opacity = 1; return; }
     var drawn = false;
     function drawIn(){
       if(drawn) return; drawn = true;
       svg.style.opacity = 1;
+      if(reduceMotion) return;
       svg.querySelectorAll('.wire').forEach(function(w, i){
         var L = w.getTotalLength(); w.style.strokeDasharray = L; w.style.strokeDashoffset = L;
         setTimeout(function(){ w.classList.add('drawing'); w.style.strokeDashoffset = 0; }, 550 + i * 260);
@@ -1108,6 +1110,7 @@
       var w = svg.querySelector('[data-to="' + edge + '"]'); if(!w) return;
       var NS = 'http://www.w3.org/2000/svg', c = document.createElementNS(NS, 'circle'), L = w.getTotalLength(), t0 = performance.now(), dur = 650;
       c.setAttribute('r', '4'); c.setAttribute('class', 'packet'); c.style.opacity = 1; svg.appendChild(c);
+      setTimeout(function(){ if(c.parentNode) c.remove(); }, dur + 120);
       (function step(now){
         var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, pt = w.getPointAtLength(L * e);
         c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
@@ -1115,8 +1118,9 @@
       })(t0);
     }
     var visible = true, timer = null, outs = ['cnOutWork', 'cnOutExp', 'cnOutContact'], turn = 0;
+    var paused = false;
     function cycle(){
-      if(!visible || document.hidden) return;
+      if(paused || !visible || document.hidden) return;
       flash('cnTrigger'); fire('cnProfile');
       setTimeout(function(){ flash('cnProfile'); outs.forEach(fire); }, 700);
       setTimeout(function(){
@@ -1125,7 +1129,12 @@
       }, 1400);
     }
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(cv);
-    setTimeout(function(){ drawIn(); setTimeout(function(){ cycle(); timer = setInterval(cycle, 3600); }, 1700); }, 100);
+    setTimeout(function(){ drawIn(); setTimeout(function(){ cycle(); timer = setInterval(cycle, 3600); }, reduceMotion ? 400 : 1700); }, 100);
+    var tog = document.getElementById('runToggle');
+    tog.addEventListener('click', function(){
+      paused = !paused; tog.setAttribute('aria-pressed', paused); cv.classList.toggle('paused', paused);
+      tog.querySelector('span').textContent = paused ? 'paused · play' : 'active · pause';
+    });
   })();
 </script>
 </body>
