@@ -27,13 +27,13 @@
   :root{
     --bg:#f7f6f2; --bg-alt:#efede6; --card:#ffffff; --ink:#121316; --ink-2:#3d4048; --ink-3:#6b6f78;
     --line:#e2dfd6; --line-2:#d3cfc3; --accent:#ff5a1f; --accent-ink:#c2410c; --accent-soft:#fff0e8;
-    --ok:#16a34a; --wait:#d97706; --shadow:0 1px 2px rgba(18,19,22,.04), 0 8px 24px rgba(18,19,22,.06);
+    --ok:#16a34a; --wait:#d97706; --ok-ink:#15803d; --wait-ink:#a2470a; --shadow:0 1px 2px rgba(18,19,22,.04), 0 8px 24px rgba(18,19,22,.06);
     --radius:18px; --maxw:1160px;
     --display:'Bricolage Grotesque', system-ui, sans-serif; --body:'Inter', system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace;
   }
   [data-theme="dark"]{
     --bg:#0e0f12; --bg-alt:#14161a; --card:#17191e; --ink:#f2f1ec; --ink-2:#c5c7cd; --ink-3:#8d919a;
-    --line:#26292f; --line-2:#33373e; --accent:#ff6a33; --accent-ink:#ff8a5c; --accent-soft:#2a1810;
+    --line:#26292f; --line-2:#33373e; --accent:#ff6a33; --accent-ink:#ff8a5c; --accent-soft:#2a1810; --ok-ink:#4ade80; --wait-ink:#f5a524;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -76,7 +76,8 @@
   .btn:hover{ transform:translateY(-2px); }
   .btn-primary{ background:var(--ink); color:var(--bg); }
   .btn-primary:hover{ box-shadow:0 10px 24px rgba(18,19,22,.18); }
-  .btn-ghost{ border-color:var(--line-2); background:var(--card); }
+  .btn-ghost{ border-color:var(--line-2); background:var(--card);color:var(--ink); }
+  button.btn{ font-family:inherit; }
   .btn-ghost:hover{ border-color:var(--ink-3); }
   .btn-small{ padding:9px 16px; font-size:14px; }
   .btn svg{ width:16px; height:16px; }
@@ -237,6 +238,149 @@
     *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     .js .reveal{ opacity:1; transform:none; }
   }
+
+  /* ================= LIVE WORKFLOW ================= */
+  .vh{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  @media (min-width:960px){ .hero-grid{ grid-template-columns:1.12fr .88fr; } }
+  @keyframes ping{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 80%,100%{ box-shadow:0 0 0 7px transparent; } }
+  @keyframes breathe{ 50%{ box-shadow:0 0 0 4px color-mix(in srgb, var(--wait) 18%, transparent); } }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* hero canvas */
+  .canvas{ position:relative; width:100%; max-width:470px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:26px; box-shadow:var(--shadow); padding:16px 18px 14px; overflow:hidden; }
+  .canvas::before{ content:''; position:absolute; inset:0; background-image:radial-gradient(var(--line-2) 1px, transparent 1px); background-size:18px 18px; opacity:.75; pointer-events:none; }
+  .canvas-bar{ position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--ink-3); font-size:11.5px; margin-bottom:20px; }
+  .canvas-bar .on{ color:var(--ok-ink); }
+  .live-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ok); margin-right:8px; vertical-align:1px; animation:ping 2s infinite; }
+  .wires{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible; }
+  .wire{ fill:none; stroke:color-mix(in srgb, var(--ink-3) 55%, var(--card)); stroke-width:2; transition:stroke .2s; }
+  .wire.hot{ stroke:var(--accent); }
+  .packet{ fill:var(--accent); }
+  .cn{ position:relative; z-index:1; display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; box-shadow:0 1px 2px rgba(18,19,22,.05); }
+  .cn-h::after, .cn-in::before{ content:''; position:absolute; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:var(--card); border:2px solid var(--line-2); }
+  .cn-h::after{ bottom:-6px; } .cn-in::before{ top:-6px; }
+  .cn-trigger{ width:max-content; margin:0 auto 34px; }
+  .cn-ic{ width:30px; height:30px; flex:none; border-radius:9px; background:var(--accent-soft); color:var(--accent-ink); display:grid; place-items:center; }
+  .cn-ic svg{ width:16px; height:16px; }
+  .cn-k{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); }
+  .cn-t{ font-family:var(--mono); font-size:13.5px; font-weight:500; }
+  .cn-profile{ align-items:stretch; gap:14px; padding:12px; margin-bottom:38px; border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft), var(--shadow); }
+  .cn-profile img{ width:100px; height:124px; flex:none; object-fit:cover; border-radius:10px; filter:grayscale(1) contrast(1.05); }
+  .cn-name{ font-family:var(--display); font-size:25px; font-weight:700; letter-spacing:-.02em; line-height:1.1; margin:4px 0 2px; }
+  .cn-role{ font-size:13.5px; color:var(--ink-2); }
+  .cn-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .cn-chips span{ font-family:var(--mono); font-size:11px; color:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; background:var(--bg); }
+  .cn-state{ font-family:var(--mono); font-size:11px; color:var(--ok-ink); margin-top:8px; }
+  .cn-outs{ position:relative; z-index:1; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .cn-out{ flex-direction:column; align-items:flex-start; gap:2px; padding:10px 12px 11px; transition:border-color .2s, transform .2s, box-shadow .2s; }
+  .cn-out:hover, .cn-out:focus-visible{ border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .cn-out .cn-t::after{ content:' \2192'; color:var(--accent); }
+  .canvas-foot{ position:relative; z-index:1; text-align:center; color:var(--ink-3); font-size:11px; margin-top:14px; }
+  @media (max-width:520px){
+    .canvas{ padding:14px 12px 12px; }
+    .cn-profile img{ width:78px; height:98px; }
+    .cn-name{ font-size:21px; }
+    .cn-outs{ gap:6px; } .cn-out{ padding:9px 9px 10px; } .cn-out .cn-t{ font-size:12px; }
+    .cn-out .cn-t{ white-space:nowrap; } .cn-out .cn-t::after{ content:none; }
+  }
+
+  /* run tracker */
+  .rail{ display:none; }
+  @media (min-width:1400px){
+    .rail{ display:flex; position:fixed; left:26px; top:50%; transform:translateY(-50%); z-index:40; flex-direction:column; gap:20px; }
+    .rail::before, .rail-fill{ content:''; position:absolute; left:5px; top:6px; width:2px; border-radius:2px; }
+    .rail::before{ bottom:6px; background:var(--line); }
+    .rail-fill{ height:0; background:var(--accent); transition:height .15s linear; }
+    .rail a{ position:relative; display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:11px; color:var(--ink-3); }
+    .rail i{ width:12px; height:12px; flex:none; border-radius:50%; background:var(--bg); border:2px solid var(--line-2); transition:.25s; }
+    .rail span{ opacity:0; transform:translateX(-4px); transition:.2s; white-space:nowrap; background:var(--bg); padding:1px 4px; border-radius:4px; }
+    .rail:hover span, .rail a:focus-visible span, .rail a.running span{ opacity:1; transform:none; }
+    .rail a.done i{ background:var(--ok); border-color:var(--ok); }
+    .rail a.running i{ background:var(--accent-soft); border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+    .rail a.running{ color:var(--ink); }
+  }
+  .exec{ font-family:var(--mono); font-size:10.5px; text-transform:none; letter-spacing:0; color:var(--ink-3); border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-left:4px; opacity:0; transition:opacity .3s, color .3s, border-color .3s; }
+  .exec.on{ opacity:1; }
+  .exec.ok{ color:var(--ok-ink); border-color:color-mix(in srgb, var(--ok) 35%, transparent); }
+
+  /* playable demo */
+  .play{ border-top:1px solid var(--line); background:var(--bg); padding:34px 40px 36px; scroll-margin-top:84px; }
+  .play-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  .play-head h4{ font-family:var(--display); font-size:clamp(21px, 2.4vw, 26px); letter-spacing:-.02em; line-height:1.15; }
+  .play-head .flow-label{ margin-bottom:6px; }
+  .play-grid{ display:grid; gap:18px; }
+  @media (min-width:900px){ .play-grid{ grid-template-columns:300px minmax(0, 1fr); } }
+  .inbox{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; align-self:start; }
+  .inbox-top{ display:flex; justify-content:space-between; padding:11px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--ink-3); }
+  .mail{ position:relative; display:grid; grid-template-columns:8px minmax(0,1fr) auto; gap:3px 10px; width:100%; text-align:left; padding:12px 14px; border:0; border-bottom:1px solid var(--line); background:transparent; color:inherit; font:inherit; cursor:pointer; transition:background .15s, opacity .2s; }
+  .mail:last-child{ border-bottom:0; }
+  .mail:hover:not(:disabled){ background:var(--bg-alt); }
+  .mail[aria-pressed="true"]{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+  .mail:disabled{ cursor:default; }
+  .mail:disabled:not([aria-pressed="true"]){ opacity:.55; }
+  .mail .u{ width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:7px; }
+  .mail.read .u{ background:transparent; border:1.5px solid var(--line-2); }
+  .mail .from{ font-weight:600; font-size:14px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .mail .st{ font-family:var(--mono); font-size:10.5px; color:var(--ink-3); align-self:center; }
+  .mail .st.replied{ color:var(--ok-ink); }
+  .mail .subj{ grid-column:2 / 4; font-size:13.5px; color:var(--ink-2); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .mail.hint::after{ content:'start here'; position:absolute; right:12px; top:12px; font-family:var(--mono); font-size:10px; color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:1px 7px; }
+  .mail.hint .st{ visibility:hidden; }
+  .run-panel{ min-width:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:16px; }
+  .steps{ list-style:none; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; }
+  .step{ min-width:0; border:1px solid var(--line); border-radius:10px; padding:8px 9px 7px; background:var(--bg); font-family:var(--mono); transition:border-color .25s, background .25s, opacity .25s; }
+  .step b{ display:block; font-weight:500; font-size:11.5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .step small{ display:block; font-size:10.5px; color:var(--ink-3); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .step.running{ border-color:var(--accent); background:var(--accent-soft); } .step.running small{ color:var(--accent-ink); }
+  .step.done{ border-color:color-mix(in srgb, var(--ok) 45%, var(--line)); } .step.done small{ color:var(--ok-ink); }
+  .step.waiting{ border-color:var(--wait); background:color-mix(in srgb, var(--wait) 10%, var(--card)); animation:breathe 1.6s infinite; } .step.waiting small{ color:var(--wait-ink); }
+  .step.skipped{ opacity:.5; } .step.skipped b{ text-decoration:line-through; }
+  .step .sm{ display:none; }
+  @media (max-width:640px){
+    .steps{ gap:4px; } .step{ padding:9px 2px; text-align:center; }
+    .step b{ font-size:10px; text-overflow:clip; }
+    .step .lg, .step small{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+    .step.done{ background:color-mix(in srgb, var(--ok) 10%, var(--card)); }
+    .step .sm{ display:inline; }
+    .actions .btn, .play-head .btn{ min-height:44px; }
+    .actions .hint-txt{ margin-left:0; width:100%; }
+  }
+  .stage{ display:flex; flex-direction:column; gap:12px; min-height:120px; }
+  .stage .empty{ margin:auto; color:var(--ink-3); font-size:14.5px; text-align:center; max-width:340px; }
+  .mailview{ background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-size:14px; }
+  .mv-from{ color:var(--ink-3); font-size:13px; } .mv-from b{ color:var(--ink); font-weight:600; }
+  .mv-subj{ font-weight:600; margin:2px 0 6px; }
+  .mailview p{ color:var(--ink-2); }
+  .cls{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{ font-family:var(--mono); font-size:11.5px; border-radius:999px; padding:3px 10px; border:1px solid var(--line); color:var(--ink-2); background:var(--bg); }
+  .chip.imp{ border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft); }
+  .draft{ border:1.5px dashed var(--line-2); border-radius:12px; padding:12px 15px 14px; }
+  .draft-label{ font-family:var(--mono); font-size:11px; color:var(--ink-3); margin-bottom:6px; }
+  .draft-text{ white-space:pre-wrap; font-size:14.5px; color:var(--ink); min-height:3em; }
+  .draft-text.typing::after{ content:''; display:inline-block; width:7px; height:1em; margin-left:2px; vertical-align:-2px; background:var(--accent); animation:blink 1s steps(1) infinite; }
+  .actions{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .actions[hidden]{ display:none; }
+  .actions .hint-txt{ font-size:13px; color:var(--ink-3); margin-left:auto; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none!important; box-shadow:none!important; }
+  .btn-danger{ background:transparent; border-color:var(--line-2); color:var(--ink); }
+  .btn-danger:hover:not(:disabled){ border-color:#dc2626; color:#dc2626; }
+  .result:focus{ outline:none; } .result:focus-visible{ outline:2.5px solid var(--accent); outline-offset:3px; }
+  .result{ display:flex; gap:12px; border-radius:12px; padding:13px 15px; border:1px solid var(--line); background:var(--bg); font-size:14px; }
+  .result.sent{ border-color:color-mix(in srgb, var(--ok) 45%, var(--line)); background:color-mix(in srgb, var(--ok) 7%, var(--card)); }
+  .result .ri{ width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--ink-3); color:var(--card); }
+  .result.sent .ri{ background:var(--ok); }
+  .result .ri svg{ width:14px; height:14px; }
+  .result b{ display:block; margin-bottom:2px; }
+  .result ul{ list-style:none; font-family:var(--mono); font-size:12px; color:var(--ink-2); display:grid; gap:2px; margin-top:4px; }
+  .result p{ color:var(--ink-2); }
+  .log{ list-style:none; background:#121316; color:#c5c7cd; border-radius:12px; padding:11px 14px; font-family:var(--mono); font-size:11.5px; line-height:1.7; max-height:150px; overflow:auto; }
+  [data-theme="dark"] .log{ background:#0a0b0d; border:1px solid var(--line); }
+  .log li{ display:flex; gap:10px; } .log time{ color:#9a9ea7; flex:none; } .log em{ font-style:normal; color:#ff8a5c; } .log .g{ color:#4ade80; }
+  .log .idle{ color:#9a9ea7; }
+  .play-note{ display:flex; gap:8px; align-items:center; margin-top:16px; font-size:13px; color:var(--ink-3); }
+  .play-note svg{ width:14px; height:14px; flex:none; }
+  @media (max-width:600px){ .play{ padding:26px 16px 28px; } .run-panel{ padding:14px; } }
+  @media (prefers-reduced-motion: reduce){ .live-dot, .step.waiting, .draft-text.typing::after{ animation:none; } }
 </style>
 </head>
 <body>
@@ -265,6 +409,16 @@
   </div>
 </header>
 
+<nav class="rail" id="rail" aria-label="Page progress">
+  <div class="rail-fill" id="railFill"></div>
+  <a href="#top"><i></i><span>trigger</span></a>
+  <a href="#work"><i></i><span>case_study</span></a>
+  <a href="#projects"><i></i><span>projects</span></a>
+  <a href="#experience"><i></i><span>experience</span></a>
+  <a href="#skills"><i></i><span>toolkit</span></a>
+  <a href="#credentials"><i></i><span>credentials</span></a>
+  <a href="#contact"><i></i><span>send_reply</span></a>
+</nav>
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-label="Introduction">
@@ -285,16 +439,29 @@
       </div>
     </div>
 
-    <div class="portrait reveal">
-      <div class="portrait-img"><img src="profile.jpg" alt="Portrait of Ali Zia" width="700" height="959"></div>
-      <div class="tag-float">AI Developer · TrySoftAI</div>
-      <div class="run" aria-hidden="true">
-        <div class="run-title"><span>agent run · inbox</span><span>live</span></div>
-        <div class="run-step"><span class="dot ok"></span>classify_intent<span>important</span></div>
-        <div class="run-step"><span class="dot ok"></span>draft_response<span>done</span></div>
-        <div class="run-step"><span class="dot wait"></span>human_review<span>waiting</span></div>
-        <div class="run-step"><span class="dot idle"></span>send_reply<span>—</span></div>
+    <div class="canvas reveal" id="canvas" role="group" aria-label="This page drawn as a workflow">
+      <div class="canvas-bar mono"><span><span class="live-dot" aria-hidden="true"></span>workflow · ali_zia.portfolio</span><span class="on">active</span></div>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="cn cn-h cn-trigger" id="cnTrigger">
+        <span class="cn-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+        <div><div class="cn-k">Trigger</div><div class="cn-t">on_page_visit</div></div>
       </div>
+      <div class="cn cn-h cn-in cn-profile" id="cnProfile">
+        <img src="profile.jpg" alt="Portrait of Ali Zia" width="700" height="959">
+        <div>
+          <div class="cn-k">AI agent builder</div>
+          <div class="cn-name">Ali Zia</div>
+          <div class="cn-role">AI Developer · TrySoftAI</div>
+          <div class="cn-chips"><span>LangGraph</span><span>n8n</span><span>MCP</span><span>RAG</span></div>
+          <div class="cn-state">● running · Islamabad</div>
+        </div>
+      </div>
+      <div class="cn-outs">
+        <a class="cn cn-in cn-out" id="cnOutWork" href="#play"><span class="cn-k">Output 1</span><span class="cn-t">Try demo</span></a>
+        <a class="cn cn-in cn-out" id="cnOutExp" href="#experience"><span class="cn-k">Output 2</span><span class="cn-t">Experience</span></a>
+        <a class="cn cn-in cn-out" id="cnOutContact" href="#contact"><span class="cn-k">Output 3</span><span class="cn-t">Contact</span></a>
+      </div>
+      <div class="canvas-foot mono">every node is clickable</div>
     </div>
   </div>
 </section>
@@ -329,7 +496,7 @@
           <div class="case-links">
             <a class="btn btn-primary btn-small" href="https://github.com/Ali-Zia3500/email-agent-mcp-server" target="_blank" rel="noopener">View code
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="btn btn-ghost btn-small" href="https://github.com/Ali-Zia3500/email-agent-mcp-server#demo-output" target="_blank" rel="noopener">See the demo</a>
+            <a class="btn btn-ghost btn-small" href="#play">Try the live demo</a>
           </div>
         </div>
         <ul class="solved">
@@ -339,19 +506,39 @@
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Replies stay in the thread</b>Real thread ID, "Re:" subject and reply headers, then the email is marked as read.</div></li>
         </ul>
       </div>
-      <div class="flow">
-        <div class="flow-label">// how it works</div>
-        <div class="flow-row">
-          <div class="node"><div class="n">01</div><div class="t">read_email</div><div class="d">Parse body, subject and thread</div></div>
-          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><div class="n">02</div><div class="t">classify_intent</div><div class="d">Gemini, structured output</div></div>
-          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><div class="n">03</div><div class="t">draft_response</div><div class="d">Only for important emails</div></div>
-          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node key"><div class="n">04</div><div class="t">human_review</div><div class="d">Approve, reject or revise</div></div>
-          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="node"><div class="n">05</div><div class="t">send_reply</div><div class="d">Same thread, then mark read</div></div>
+      <div class="play" id="play">
+        <div class="play-head">
+          <div>
+            <div class="flow-label">// try it yourself</div>
+            <h4>Run the agent on a sample inbox. You are the human reviewer.</h4>
+          </div>
+          <button class="btn btn-ghost btn-small" id="playReset" type="button">Reset inbox</button>
         </div>
+        <div class="play-grid">
+          <div class="inbox">
+            <div class="inbox-top"><span>inbox</span><span id="unread">4 unread</span></div>
+            <div id="mailList"></div>
+            <noscript><p style="padding:14px;font-size:14px;">Turn on JavaScript to play the demo.</p></noscript>
+          </div>
+          <div class="run-panel">
+            <ol class="steps" id="steps" aria-label="Agent steps">
+              <li class="step" data-step="read"><b><span class="lg">read_email</span><span class="sm" aria-hidden="true">read</span></b><small>idle</small></li>
+              <li class="step" data-step="classify"><b><span class="lg">classify_intent</span><span class="sm" aria-hidden="true">classify</span></b><small>idle</small></li>
+              <li class="step" data-step="draft"><b><span class="lg">draft_response</span><span class="sm" aria-hidden="true">draft</span></b><small>idle</small></li>
+              <li class="step" data-step="review"><b><span class="lg">human_review</span><span class="sm" aria-hidden="true">review</span></b><small>idle</small></li>
+              <li class="step" data-step="send"><b><span class="lg">send_reply</span><span class="sm" aria-hidden="true">send</span></b><small>idle</small></li>
+            </ol>
+            <div class="stage" id="stage"><p class="empty">Pick an email from the inbox to start a run.</p></div>
+            <div class="actions" id="actions" hidden>
+              <button class="btn btn-primary btn-small" id="actApprove" type="button">Approve &amp; send</button>
+              <button class="btn btn-ghost btn-small" id="actShorter" type="button">Make it shorter</button>
+              <button class="btn btn-danger btn-small" id="actReject" type="button">Reject</button>
+              <span class="hint-txt" id="actHint">The graph is paused until you decide.</span>
+            </div>
+            <ol class="log" id="log" aria-label="Event log" aria-live="polite"><li class="idle">// run events will appear here</li></ol>
+          </div>
+        </div>
+        <p class="play-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Runs in your browser with the same steps and rules as the real agent. The emails and replies are samples, and no real email is sent.</p>
       </div>
       <div class="case-meta tags">
         <span class="tag">LangGraph</span><span class="tag">Gemini</span><span class="tag">Gmail API</span><span class="tag">MCP / FastMCP</span><span class="tag">SQLite</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span>
@@ -541,7 +728,7 @@
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact-card reveal">
-      <div class="kicker" style="color:var(--accent);">Contact</div>
+      <div class="kicker" style="color:var(--accent);">Final node · send_reply()</div>
       <h2 id="contact-title">Let's build the next pipeline.</h2>
       <p>Open to roles and projects in AI agents, automation, and voice systems. I reply fast.</p>
       <div class="contact-actions">
@@ -603,6 +790,214 @@
   onScroll();
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== Live workflow =====
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero canvas: draw wires between nodes, with data packets moving along them
+  (function(){
+    var cv = document.getElementById('canvas'), svg = document.getElementById('wires');
+    if(!cv || !svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var edges = [['cnTrigger','cnProfile'],['cnProfile','cnOutWork'],['cnProfile','cnOutExp'],['cnProfile','cnOutContact']];
+    function draw(){
+      var r = cv.getBoundingClientRect();
+      if(!r.width) return;
+      svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+      edges.forEach(function(e, i){
+        var a = document.getElementById(e[0]).getBoundingClientRect(), b = document.getElementById(e[1]).getBoundingClientRect();
+        var x1 = a.left + a.width/2 - r.left, y1 = a.bottom - r.top, x2 = b.left + b.width/2 - r.left, y2 = b.top - r.top;
+        var dy = Math.max(14, (y2 - y1) / 2);
+        var d = 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + dy) + ' ' + x2 + ' ' + (y2 - dy) + ' ' + x2 + ' ' + y2;
+        var path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', d); path.setAttribute('class', 'wire'); path.setAttribute('data-to', e[1]);
+        svg.appendChild(path);
+        if(!reduceMotion){
+          var dot = document.createElementNS(NS, 'circle'), mo = document.createElementNS(NS, 'animateMotion');
+          dot.setAttribute('r', '3.5'); dot.setAttribute('class', 'packet');
+          mo.setAttribute('dur', '2.2s'); mo.setAttribute('repeatCount', 'indefinite'); mo.setAttribute('begin', (-i * 0.55) + 's'); mo.setAttribute('path', d);
+          dot.appendChild(mo); svg.appendChild(dot);
+        }
+      });
+    }
+    draw();
+    if(window.ResizeObserver) new ResizeObserver(draw).observe(cv); else window.addEventListener('resize', draw);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    cv.querySelectorAll('.cn-out').forEach(function(n){
+      function hot(on){ var w = svg.querySelector('[data-to="' + n.id + '"]'); if(w) w.classList.toggle('hot', on); }
+      n.addEventListener('mouseenter', function(){ hot(true); }); n.addEventListener('mouseleave', function(){ hot(false); });
+      n.addEventListener('focus', function(){ hot(true); }); n.addEventListener('blur', function(){ hot(false); });
+    });
+  })();
+
+  // Run tracker rail + "executed" badges on section headings
+  (function(){
+    var rail = document.getElementById('rail'), fill = document.getElementById('railFill');
+    var items = rail ? [].slice.call(rail.querySelectorAll('a')) : [];
+    function track(){
+      if(!items.length || getComputedStyle(rail).display === 'none') return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.height = 'calc(' + Math.min(1, max > 0 ? window.scrollY / max : 0) * 100 + '% - 12px)';
+      var cur = -1;
+      items.forEach(function(a, i){ var t = document.querySelector(a.getAttribute('href')); if(t && t.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = items.length - 1;
+      items.forEach(function(a, i){ a.classList.toggle('done', i < cur); a.classList.toggle('running', i === cur); });
+    }
+    window.addEventListener('scroll', track, { passive: true }); window.addEventListener('resize', track); track();
+
+    var kio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var b = e.target.querySelector('.exec'); kio.unobserve(e.target);
+        b.textContent = 'running…'; b.classList.add('on');
+        setTimeout(function(){ b.textContent = '✓ success'; b.classList.add('ok'); }, reduceMotion ? 0 : 700);
+      });
+    }, { threshold: 1 });
+    document.querySelectorAll('main section[id] .kicker').forEach(function(k){
+      var b = document.createElement('span'); b.className = 'exec'; b.setAttribute('aria-hidden', 'true'); k.appendChild(b); kio.observe(k);
+    });
+  })();
+
+  // Playable email agent demo
+  (function(){
+    var list = document.getElementById('mailList');
+    if(!list) return;
+    var EMAILS = [
+      { from:'Sara Khan', addr:'sara.khan@acme-traders.example', subject:'Invoice #1042 was charged twice',
+        body:'Hi, I was billed twice for invoice #1042 this morning. Can you refund the duplicate payment? I need it fixed before our month-end close on Friday.',
+        important:true, category:'billing', urgency:'high',
+        draft:'Hi Sara,\n\nThank you for flagging this, and sorry for the trouble. I checked invoice #1042 and can confirm the duplicate charge. The refund for the second payment has been started and will reach your account within 3 to 5 business days, ahead of your Friday close.\n\nBest regards,\nSupport team',
+        short:'Hi Sara,\n\nSorry about the duplicate charge on invoice #1042. The refund is on its way and will arrive within 3 to 5 business days.\n\nBest regards,\nSupport team' },
+      { from:'Omar Farooq', addr:'omar@northwind-retail.example', subject:'Demo request: AI agent for our sales inbox',
+        body:'We get about 300 inbound sales emails a week and want an agent that sorts them and drafts replies. Could we book a demo next week?',
+        important:true, category:'sales lead', urgency:'medium',
+        draft:'Hi Omar,\n\nThanks for reaching out. Sorting and drafting replies for around 300 inbound emails a week is exactly the kind of workflow I automate, with a person approving every reply before it is sent.\n\nWould Tuesday or Thursday at 3 pm work for a 30-minute demo?\n\nBest regards,\nAli',
+        short:'Hi Omar,\n\nHappy to show you. Would Tuesday or Thursday at 3 pm work for a 30-minute demo?\n\nBest regards,\nAli' },
+      { from:'Mega Deals', addr:'offers@megadeals.example', subject:'48-hour flash sale: 70% off everything',
+        body:'Our biggest sale of the year starts now. Use code FLASH70 at checkout before Sunday midnight.',
+        important:false, category:'promotional', urgency:'low' },
+      { from:'Prize Center', addr:'winner@prize-center.example', subject:'Congratulations! You have won an iPhone',
+        body:'Click the link within 24 hours and enter your card details to claim your prize.',
+        important:false, category:'spam', urgency:'low' }
+    ];
+    var steps = {}, stage = document.getElementById('stage'), actions = document.getElementById('actions'), logEl = document.getElementById('log');
+    var btnA = document.getElementById('actApprove'), btnS = document.getElementById('actShorter'), btnR = document.getElementById('actReject');
+    var unreadEl = document.getElementById('unread'), buttons = [], status = [], runId = 0, busy = false, cur = null, shortened = false, t0 = 0, kbd = false, refocus = false;
+    document.querySelectorAll('#steps .step').forEach(function(li){ steps[li.dataset.step] = li; });
+
+    function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+    function wait(ms){ return new Promise(function(r){ setTimeout(r, reduceMotion ? 0 : ms); }); }
+    function setStep(k, state, text){ var li = steps[k]; li.className = 'step' + (state ? ' ' + state : ''); li.querySelector('small').textContent = text || state || 'idle'; }
+    function log(html){
+      if(logEl.querySelector('.idle')) logEl.innerHTML = '';
+      var li = document.createElement('li');
+      li.innerHTML = '<time aria-hidden="true">' + ((performance.now() - t0) / 1000).toFixed(1) + 's</time><span>' + html + '</span>';
+      logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight;
+    }
+    function setActions(on){ actions.hidden = false; btnA.disabled = btnR.disabled = !on; btnS.disabled = !on || shortened; document.getElementById('actHint').textContent = on ? 'The graph is paused until you decide.' : 'Working…'; }
+    function renderInbox(){
+      list.innerHTML = '';
+      buttons = EMAILS.map(function(m, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mail' + (status[i] ? ' read' : '') + (i === 0 && !status.some(Boolean) && cur === null ? ' hint' : '');
+        b.setAttribute('aria-pressed', cur === i ? 'true' : 'false');
+        b.innerHTML = '<span class="u" aria-hidden="true"></span><span class="from">' + esc(m.from) + '</span><span class="st ' + (status[i] || '') + '">' + (status[i] || 'unread') + '</span><span class="subj">' + esc(m.subject) + '</span>';
+        b.disabled = busy || !!status[i];
+        b.addEventListener('click', function(ev){ kbd = ev.detail === 0; start(i); });
+        list.appendChild(b); return b;
+      });
+      var left = EMAILS.length - status.filter(Boolean).length;
+      unreadEl.textContent = left ? left + ' unread' : 'inbox zero';
+    }
+    function result(kind, m){
+      var ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+      var x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      var d = document.createElement('div'); d.className = 'result' + (kind === 'sent' ? ' sent' : '');
+      if(kind === 'sent') d.innerHTML = '<span class="ri">' + ok + '</span><div><b>Reply sent</b><ul><li>to: ' + esc(m.addr) + '</li><li>subject: Re: ' + esc(m.subject) + '</li><li>✓ same thread, In-Reply-To set</li><li>✓ original email marked as read</li></ul></div>';
+      else if(kind === 'rejected') d.innerHTML = '<span class="ri">' + x + '</span><div><b>Draft discarded. Nothing was sent.</b><p>The run ended at human_review, because only "approve" leads to send_reply.</p></div>';
+      else d.innerHTML = '<span class="ri">' + ok + '</span><div><b>No reply needed</b><p>Classified as ' + esc(m.category) + ', so the graph ended after classify_intent and the email was marked as read.</p></div>';
+      d.tabIndex = -1; stage.appendChild(d);
+      if(refocus){ refocus = false; d.focus(); }
+    }
+    function finish(i, st){
+      status[i] = st; busy = false; cur = null; renderInbox();
+      if(status.filter(Boolean).length === EMAILS.length) log('<span class="g">inbox zero</span> · ' + status.filter(function(s){ return s === 'replied'; }).length + ' sent, 0 unread. Press Reset inbox to play again.');
+    }
+    async function draft(text, id){
+      setStep('draft', 'running', 'writing…');
+      var box = stage.querySelector('.draft');
+      if(!box){ box = document.createElement('div'); box.className = 'draft'; box.innerHTML = '<div class="draft-label">draft_response</div><div class="draft-text"></div>'; stage.appendChild(box); }
+      var el = box.querySelector('.draft-text'); el.textContent = '';
+      if(reduceMotion){ el.textContent = text; }
+      else {
+        el.classList.add('typing');
+        for(var n = 0; n < text.length; n += 3){ if(id !== runId) return false; el.textContent = text.slice(0, n + 3); await wait(12); }
+        el.classList.remove('typing');
+      }
+      if(id !== runId) return false;
+      setStep('draft', 'done', shortened ? 'revised' : 'ready');
+      log('draft_response → ' + (shortened ? 'shorter draft ready' : 'draft ready for review'));
+      return true;
+    }
+    function review(){
+      setStep('review', 'waiting', 'waiting for you');
+      log('human_review → <em>interrupt()</em> · paused until a person decides');
+      setActions(true);
+      if(kbd) btnA.focus();
+    }
+    async function start(i){
+      if(busy || status[i]) return;
+      var m = EMAILS[i], id = ++runId; busy = true; cur = i; shortened = false; t0 = performance.now();
+      renderInbox(); logEl.innerHTML = ''; actions.hidden = true;
+      Object.keys(steps).forEach(function(k){ setStep(k, '', 'idle'); });
+      stage.innerHTML = '<div class="mailview"><div class="mv-from"><b>' + esc(m.from) + '</b> &lt;' + esc(m.addr) + '&gt;</div><div class="mv-subj">' + esc(m.subject) + '</div><p>' + esc(m.body) + '</p></div>';
+      log('▶ run started · thread_id=mail-' + (i + 1));
+      setStep('read', 'running', 'reading…'); await wait(600); if(id !== runId) return;
+      setStep('read', 'done', 'parsed'); log('read_email → subject, sender and thread_id parsed');
+      setStep('classify', 'running', 'thinking…'); await wait(900); if(id !== runId) return;
+      var c = document.createElement('div'); c.className = 'cls';
+      c.innerHTML = '<span class="chip' + (m.important ? ' imp' : '') + '">' + (m.important ? 'important' : 'not important') + '</span><span class="chip">category: ' + esc(m.category) + '</span><span class="chip">urgency: ' + esc(m.urgency) + '</span>';
+      stage.appendChild(c);
+      setStep('classify', 'done', m.category);
+      log('classify_intent → {important: <em>' + m.important + '</em>, category: "' + esc(m.category) + '", urgency: "' + m.urgency + '"}');
+      if(!m.important){
+        await wait(350); if(id !== runId) return;
+        ['draft', 'review', 'send'].forEach(function(k){ setStep(k, 'skipped', 'skipped'); });
+        log('route → END · no reply needed, marked as read');
+        result('skip', m); finish(i, 'skipped'); return;
+      }
+      if(await draft(m.draft, id)) review();
+    }
+    btnA.addEventListener('click', async function(){
+      var id = runId, i = cur, m = EMAILS[i]; refocus = true; setActions(false);
+      log('Command(resume=<em>"approve"</em>)');
+      setStep('review', 'done', 'approved'); setStep('send', 'running', 'sending…'); await wait(700); if(id !== runId) return;
+      setStep('send', 'done', 'sent'); log('send_reply → <span class="g">sent in thread</span>, In-Reply-To set, marked as read');
+      actions.hidden = true; result('sent', m); finish(i, 'replied');
+    });
+    btnR.addEventListener('click', function(){
+      var i = cur, m = EMAILS[i]; refocus = true; setActions(false);
+      log('Command(resume=<em>"reject"</em>)');
+      setStep('review', 'done', 'rejected'); setStep('send', 'skipped', 'skipped');
+      log('route → END · draft discarded, nothing sent');
+      actions.hidden = true; result('rejected', m); finish(i, 'rejected');
+    });
+    btnS.addEventListener('click', async function(ev){
+      kbd = ev.detail === 0; var id = runId, m = EMAILS[cur]; setActions(false); shortened = true;
+      log('Command(resume=<em>"make it shorter"</em>)');
+      setStep('review', 'done', 'revise'); await wait(250); if(id !== runId) return;
+      setStep('review', '', 'idle');
+      if(await draft(m.short, id)) review();
+    });
+    document.getElementById('playReset').addEventListener('click', function(){
+      runId++; busy = false; cur = null; status = []; shortened = false;
+      Object.keys(steps).forEach(function(k){ setStep(k, '', 'idle'); });
+      stage.innerHTML = '<p class="empty">Pick an email from the inbox to start a run.</p>';
+      actions.hidden = true; logEl.innerHTML = '<li class="idle">// run events will appear here</li>'; renderInbox();
+    });
+    renderInbox();
+  })();
 </script>
 </body>
 </html>
